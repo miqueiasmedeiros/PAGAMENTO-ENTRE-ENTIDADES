@@ -1,5 +1,6 @@
 package com.payment.domain.user;
 
+import com.payment.dtos.UserDTO;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -27,6 +28,16 @@ public class User {
     private BigDecimal balance;
     @Enumerated(EnumType.STRING)
     private UserType userType;
+
+    public User(UserDTO data){
+        this.firstName = data.firstName();
+        this.lastName = data.lastName();
+        this.balance = data.balance();
+        this.document = data.document();
+        this.userType = data.userType();
+        this.email = data.email();
+        this.password = data.password();
+    }
 
 
 }
