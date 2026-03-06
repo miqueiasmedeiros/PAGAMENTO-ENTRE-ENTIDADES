@@ -3,6 +3,7 @@ services:
     image: rabbitmq:3-management
     container_name: rabbitmq-picpay
     restart: always
+    network_mode: bridge
     ports:
       - "15672:15672"
       - "5672:5672"
