@@ -1,5 +1,6 @@
 package com.payment.domain.user;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.payment.dtos.UserDTO;
 import jakarta.persistence.*;
 import lombok.*;
@@ -24,6 +25,7 @@ public class User {
     private String document;
     @Column(unique = true)
     private String email;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
     private BigDecimal balance;
     @Enumerated(EnumType.STRING)
@@ -32,7 +34,7 @@ public class User {
     public User(UserDTO data){
         this.firstName = data.firstName();
         this.lastName = data.lastName();
-        this.balance = data.balance();
+        this.balance = data.balance() != null ? data.balance() : BigDecimal.ZERO;
         this.document = data.document();
         this.userType = data.userType();
         this.email = data.email();
