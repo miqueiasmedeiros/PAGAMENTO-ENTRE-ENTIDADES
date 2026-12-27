@@ -20,6 +20,13 @@ public class ControllerExceptionHandler {
     public ResponseEntity threat404(EntityNotFoundException exception){
         return ResponseEntity.notFound().build();
     }
+
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<ExceptionDTO> threatBusiness(BusinessException exception){
+        ExceptionDTO dto = new ExceptionDTO(exception.getMessage(), String.valueOf(exception.getStatus().value()));
+        return ResponseEntity.status(exception.getStatus()).body(dto);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity threat500(Exception exception){
         ExceptionDTO exceptionDTO = new ExceptionDTO(exception.getMessage(), "500");

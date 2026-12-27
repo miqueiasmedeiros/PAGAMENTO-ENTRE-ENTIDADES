@@ -2,7 +2,9 @@ package com.payment.services;
 
 import com.payment.domain.user.User;
 import com.payment.dtos.NotificationDTO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,15 +13,16 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestTemplate;
 
 @Service
+@Slf4j
 public class NotificationService {
 
 
     public final RestClient restClient;
 
 
-    public NotificationService(RestClient.Builder builder) {
+    public NotificationService(RestClient.Builder builder, @Value("${external.notifier.url}") String notifierUrl) {
         this.restClient = builder
-                .baseUrl("https://util.devi.tools/api/v1")
+                .baseUrl(notifierUrl)
                 .build();
     }
 
@@ -34,10 +37,10 @@ public class NotificationService {
                 .toBodilessEntity();
 
         if (!response.getStatusCode().is2xxSuccessful()){
-            System.out.println("Erro ao enviar notificação");
+            log.error("Erro ao enviar notificação");
             throw new Exception("Serviço de Notificação fora do ar");
         }
-        System.out.println("Notificação enviada para: " + email + " com sucesso!");
+        log.info("Notificação enviada para: {} com sucesso!", email);
     }
 
 //    @Autowired
